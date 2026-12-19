@@ -28,7 +28,7 @@ button{border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:point
 #registrationLocations .reg-location{display:block!important;visibility:visible!important}
 #registrationLocations input{pointer-events:auto!important;user-select:text!important;-webkit-user-select:text!important}
 .personal-compact-log{width:100%;table-layout:fixed;font-size:12px}.personal-compact-log th,.personal-compact-log td{padding:6px 4px;overflow-wrap:anywhere}.personal-compact-log th{white-space:normal}.personal-compact-log small{font-size:10px}
-</style></style></head><body><div id="registerScreen" class="register-screen" style="display:flex"><div class="register-box"><h1>Register Admin</h1><p class="sub">First-time setup for this phone. Register the administrator before using the tracker.</p><div class="card"><label>Administrator Name</label><input id="regAdminName" type="text" autocomplete="name" placeholder="Enter administrator name"><div class="reg-grid" style="margin-top:12px"><div><label>Create Admin Password</label><input id="regAdminPassword" type="password" inputmode="numeric" maxlength="20" placeholder="Create a password"></div><div><label>Confirm Admin Password</label><input id="regAdminPassword2" type="password" inputmode="numeric" maxlength="20" placeholder="Confirm password"></div></div></div><div class="card"><label>Personal Hours Allowed Per Quarter</label><input id="regPersonalQuarterHours" type="number" min="0" step="any" value="585" placeholder="Example: 585"><small>Used for the Personal tab quarter target. Entries are still allowed above the target.</small></div><div class="card"><label>Number of Locations</label><select id="regLocationCount" onchange="renderRegistrationLocations()" oninput="renderRegistrationLocations()"><option value="1">1 Location</option><option value="2">2 Locations</option><option value="3">3 Locations</option><option value="4">4 Locations</option><option value="5">5 Locations</option><option value="6">6 Locations</option><option value="7">7 Locations</option><option value="8">8 Locations</option><option value="9">9 Locations</option><option value="10">10 Locations</option></select></div><div id="registrationLocations"><div class="reg-location"><h3>Location 1</h3><label>Location Number / Name</label><input class="regLocName" type="text" placeholder="Example: W22" autocomplete="off"><label>Employees / Assistants allowed for PTO</label><div class="regEmployees"><div class="reg-employee-row"><input class="regEmpName" type="text" placeholder="Employee / Assistant name" autocomplete="off"><button type="button" class="danger remove-reg-employee">Remove</button></div></div><button type="button" class="secondary add-reg-employee" style="margin-top:8px">+ Add Employee / Assistant</button></div></div><button class="primary full" onclick="completeRegistration()">Register Admin &amp; Add Assistants</button><button type="button" class="guest-link" onclick="openGuestLogin()">Guest Login</button><button type="button" class="guest-link" onclick="openAdminLogin()">Administrator Login</button><button type="button" class="full" onclick="restoreDataFromRegistration()">Load Your Backup (.JSON)</button><p style="font-size:12px;color:#667;margin:7px 0 0">Choose your saved tracker .JSON backup here to restore your data, quarter performance calculations, overtime totals, and administrator login.</p><button type="button" class="danger full" onclick="resetV2TestData()" style="margin-top:8px">Reset v2.3 Test Data</button></div></div>
+</style></style></head><body><div id="registerScreen" class="register-screen" style="display:flex"><div class="register-box"><h1>Register Admin</h1><p class="sub">First-time setup for this phone. Register a new administrator or restore your existing tracker.</p><div class="card"><label>Administrator Name</label><input id="regAdminName" type="text" autocomplete="name" placeholder="Enter administrator name"><div class="reg-grid" style="margin-top:12px"><div><label>Create Admin Password</label><input id="regAdminPassword" type="password" inputmode="numeric" maxlength="20" placeholder="Create a password"></div><div><label>Confirm Admin Password</label><input id="regAdminPassword2" type="password" inputmode="numeric" maxlength="20" placeholder="Confirm password"></div></div></div><div class="card"><label>Personal Hours Allowed Per Quarter</label><input id="regPersonalQuarterHours" type="number" min="0" step="any" value="585" placeholder="Example: 585"><small>Used for the Personal tab quarter target. Entries are still allowed above the target.</small></div><div class="card"><label>Number of Locations</label><select id="regLocationCount" onchange="renderRegistrationLocations()" oninput="renderRegistrationLocations()"><option value="1">1 Location</option><option value="2">2 Locations</option><option value="3">3 Locations</option><option value="4">4 Locations</option><option value="5">5 Locations</option><option value="6">6 Locations</option><option value="7">7 Locations</option><option value="8">8 Locations</option><option value="9">9 Locations</option><option value="10">10 Locations</option></select></div><div id="registrationLocations"><div class="reg-location"><h3>Location 1</h3><label>Location Number / Name</label><input class="regLocName" type="text" placeholder="Example: W22" autocomplete="off"><label>Employees / Assistants allowed for PTO</label><div class="regEmployees"><div class="reg-employee-row"><input class="regEmpName" type="text" placeholder="Employee / Assistant name" autocomplete="off"><button type="button" class="danger remove-reg-employee">Remove</button></div></div><button type="button" class="secondary add-reg-employee" style="margin-top:8px">+ Add Employee / Assistant</button></div></div><button class="primary full" onclick="completeRegistration()">Register Admin &amp; Add Assistants</button><button type="button" class="guest-link" onclick="openGuestLogin()">Guest Login</button><button type="button" class="guest-link" onclick="openAdminLogin()">Administrator Login</button><div class="card" style="margin-top:12px"><h3>Already have a backup?</h3><p class="sub">Moving to a new phone? Load your saved JSON file to restore your administrator, locations, assistants, settings and all saved quarters without registering again.</p><button type="button" class="primary full" onclick="restoreDataFromRegistration()">Load Your Backup (.JSON)</button></div><button type="button" class="danger full" onclick="resetV2TestData()" style="margin-top:8px">Reset v2.3 Test Data</button></div></div>
 <header><small style="position:absolute;top:8px;left:12px;font-size:10px;font-weight:400;opacity:.85;">Brought to you by Switch-designs</small><h1>Quarter Hours Tracker <small style="font-size:.45em;font-weight:600;opacity:.8;">v2.3</small></h1><p id="quarterLabel">Quarter 3: July 4, 2026 – October 2, 2026</p></header>
 <div class="card" style="max-width:940px;margin:14px auto 0;padding:12px 20px">
 <label>Quarter</label>
@@ -82,7 +82,7 @@ button{border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:point
 </section>
 <section id="personal" class="panel"><h2>Personal Hours — ${esc(getRegistration()?.adminName||'Administrator')}</h2><div class="card"><label>Weekly Pay Period</label><select id="personalperiod"></select></div><div class="card"><div class="notice">Personal target: <b>585 hours per quarter (45 hours per week)</b>. Enter hours separately for each location. Your PTO hours box is retained. Password is required to submit or clear entries.</div><div class="grid"><div><label>W17 Personal Hours</label><input id="personalW17Hours" type="number" step="any" placeholder="Enter W17 hours"></div><div><label>W39 Personal Hours</label><input id="personalW39Hours" type="number" step="any" placeholder="Enter W39 hours"></div></div><h3>PTO Hours</h3><input id="personalpto" type="number" step="any" placeholder="Enter PTO hours"><button class="primary full" onclick="addPersonal()">Submit Personal Hours + PTO</button></div><div id="personalStats"></div><div id="personalLog"></div></section>
 <section id="log" class="panel"><h2>Complete Log — By Location</h2>
-<div class="card"><h3>Backup & Restore</h3><div class="notice">Backup saves all configured 2026 and 2027 quarter data. Restore replaces the tracker data with the selected backup.</div>
+<div class="card"><h3>Backup & Restore</h3><div class="notice">Backup saves all configured 2026 and 2027 quarter data. Restore updates matching records while keeping your current names, locations and records missing from the backup.</div>
 <button class="primary full" onclick="backupData()">Backup Data</button>
 <button class="full" onclick="restoreData()">Restore Data</button></div>
 <div id="allLog"></div></section>
@@ -608,6 +608,132 @@ function restoreDataFromRegistration(){
  f.value='';
  f.click();
 }
+// Restore by matching names, not array positions. Old backups must not
+// overwrite an expanded roster or move one person's hours to another.
+function restoreNameKey(value){return String(value||'').trim().toLowerCase();}
+function restoreLocationMatch(location,backupLocations){
+  const labels=[location.name,...(location.previousNames||[])].map(restoreNameKey).filter(Boolean);
+  const matches=backupLocations.map((loc,i)=>({loc,i})).filter(({loc})=>
+    [loc.name,...(loc.previousNames||[])].some(n=>labels.includes(restoreNameKey(n))));
+  return matches.length===1?matches[0].i:-1;
+}
+function restoreLocationArray(quarter,field,index){
+  const k=locKey(index),alias=index===0?'w17':index===1?'w39':null;
+  const direct=quarter?.[field]?.[k];
+  if(Array.isArray(direct))return direct;
+  if(!alias)return undefined;
+  if(field==='locations'&&Array.isArray(quarter?.[alias]))return quarter[alias];
+  if(field==='pto'&&Array.isArray(quarter?.pto?.[alias]))return quarter.pto[alias];
+  return undefined;
+}
+function restorePtoSlots(quarter,index,count){
+  const arr=restoreLocationArray(quarter,'pto',index);
+  if(!arr)return [];
+  // Pre-administrator backups had just one slot for each assistant.
+  return arr.length===count?[[],...arr]:arr;
+}
+function restoreRosterNames(registration){
+  const roster=[];
+  (registration.locations||[]).flatMap(l=>l.ptoEmployees||[]).forEach(n=>{
+    if(n&&!roster.some(v=>restoreNameKey(v)===restoreNameKey(n)))roster.push(n);
+  });
+  const saved=Array.isArray(registration.assistantNames)?registration.assistantNames:[];
+  const names=saved.slice();
+  roster.forEach(n=>{if(!names.some(v=>restoreNameKey(v)===restoreNameKey(n)))names.push(n);});
+  return names;
+}
+function restoreMatchingQuarter(currentQuarter,sourceQuarter,currentRegistration,backupRegistration,currentNames){
+  if(!sourceQuarter||typeof sourceQuarter!=='object'||Array.isArray(sourceQuarter))return currentQuarter||blankState();
+  const previous=currentQuarter||blankState();
+  const result={...previous,locations:{...(previous.locations||{})},pto:{...(previous.pto||{})},adminHours:{...(previous.adminHours||{})},overtime:{...(previous.overtime||{})}};
+  const currentLocs=currentRegistration.locations,backupLocs=backupRegistration.locations;
+  currentLocs.forEach((loc,i)=>{
+    const k=locKey(i),sourceIndex=restoreLocationMatch(loc,backupLocs);
+    if(sourceIndex<0)return;
+    const oldLoc=backupLocs[sourceIndex],currentPeople=loc.ptoEmployees||[],oldPeople=oldLoc.ptoEmployees||[];
+    for(const field of ['locations','adminHours','overtime']){
+      const incoming=restoreLocationArray(sourceQuarter,field,sourceIndex);
+      if(Array.isArray(incoming))result[field][k]=incoming;
+    }
+    const original=restorePtoSlots(previous,i,currentPeople.length);
+    const incoming=restorePtoSlots(sourceQuarter,sourceIndex,oldPeople.length);
+    const slots=original.slice();
+    while(slots.length<currentPeople.length+1)slots.push([]);
+    if(Array.isArray(incoming[0])&&incoming[0].length)slots[0]=incoming[0];
+    currentPeople.forEach((name,j)=>{
+      const matches=oldPeople.map((n,k)=>restoreNameKey(n)===restoreNameKey(name)?k:-1).filter(k=>k>=0);
+      if(matches.length!==1)return;
+      const entries=incoming[matches[0]+1];
+      // No backup records for this assistant: leave the current slot alone.
+      if(Array.isArray(entries)&&entries.length)slots[j+1]=entries;
+    });
+    result.pto[k]=slots;
+  });
+  // Personal hours are not assistant records; retain the normal restore behavior.
+  for(const field of ['personal','personalPTO'])if(Array.isArray(sourceQuarter[field]))result[field]=sourceQuarter[field];
+  // Restore independent assistant records by the backup's named tracking slots.
+  // Keep current slots for people who are absent (or have no records) in the file.
+  const existing=Array.isArray(previous.assistantEntries)?previous.assistantEntries:[];
+  const incoming=Array.isArray(sourceQuarter.assistantEntries)?sourceQuarter.assistantEntries:[];
+  const backupNames=restoreRosterNames(backupRegistration);
+  const hasSavedRoster=Array.isArray(backupRegistration.assistantNames)&&backupRegistration.assistantNames.length>0;
+  const grouped=new Map();
+  incoming.forEach(entry=>{
+    const slot=entry?.slot;
+    const sourceName=hasSavedRoster?(backupNames[slot]||entry.name):(entry.name||backupNames[slot]);
+    const matches=currentNames.map((name,i)=>restoreNameKey(name)===restoreNameKey(sourceName)?i:-1).filter(i=>i>=0);
+    if(!sourceName||matches.length!==1)return;
+    const target=matches[0];
+    if(!grouped.has(target))grouped.set(target,[]);
+    grouped.get(target).push({...entry,slot:target,name:currentNames[target]});
+  });
+  result.assistantEntries=existing.filter(e=>!grouped.has(e.slot));
+  grouped.forEach(entries=>result.assistantEntries.push(...entries));
+  // Keep legacy aliases synchronized only where dynamic arrays exist.
+  for(const [i,alias] of [[0,'w17'],[1,'w39']]){
+    const k=locKey(i);
+    if(Array.isArray(result.locations[k]))result[alias]=result.locations[k];
+    if(Array.isArray(result.pto[k]))result.pto[alias]=result.pto[k];
+  }
+  return result;
+}
+function restoreFreshQuarter(raw,registration){
+  const source=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{};
+  const quarter=normalizeState(JSON.parse(JSON.stringify(source)));
+  // Older backups may only contain W17/W39 arrays. Convert them before the
+  // dynamic tracker initializes, so opening the restored app retains them.
+  quarter.locations={...(quarter.locations||{})};
+  quarter.pto={...(quarter.pto||{})};
+  quarter.adminHours={...(quarter.adminHours||{})};
+  quarter.overtime={...(quarter.overtime||{})};
+  (registration.locations||[]).forEach((loc,i)=>{
+    const k=locKey(i),count=(loc.ptoEmployees||[]).length;
+    for(const field of ['locations','adminHours','overtime']){
+      quarter[field][k]=restoreLocationArray(source,field,i)||[];
+    }
+    const slots=restorePtoSlots(source,i,count).slice();
+    while(slots.length<count+1)slots.push([]);
+    quarter.pto[k]=slots;
+    if(i<2){
+      const alias=i===0?'w17':'w39';
+      quarter[alias]=quarter.locations[k];
+      quarter.pto[alias]=slots;
+    }
+  });
+  return quarter;
+}
+function writeRestoredTracker(registration,restoredStore){
+  const writes=[[QUARTER_KEY,JSON.stringify(restoredStore)],[KEY,JSON.stringify(restoredStore.quarters[restoredStore.current]||blankState())],[REG_KEY,JSON.stringify(registration)]];
+  const previous=writes.map(([key])=>[key,localStorage.getItem(key)]);
+  const completed=[];
+  try{for(const [key,value] of writes){localStorage.setItem(key,value);completed.push(key);}}
+  catch(error){
+    for(const [key,value] of previous)if(completed.includes(key)){
+      try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);}catch(rollbackError){console.error(rollbackError);}
+    }
+    throw error;
+  }
+}
 function handleRestoreFile(event){
  const file=event.target.files&&event.target.files[0];
  if(!file)return;
@@ -636,23 +762,25 @@ function handleRestoreFile(event){
    if(!sourceQuarters&&(incoming.w17||incoming.w39||incoming.personal))sourceQuarters={q3:incoming};
    if(!sourceQuarters||typeof sourceQuarters!=='object')throw new Error('No tracker quarters found');
 
+   const existingRegistration=registrationExists()?getRegistration():null;
+   const registrationToKeep=existingRegistration||restoredRegistration;
+   const roster=existingRegistration?assistantNames(existingRegistration):null;
+   if(existingRegistration)registrationToKeep.assistantNames=roster;
+   const currentQuarters={...quarterStore.quarters,[activeQuarter]:state};
    const restoredQuarters={};
    Object.keys(QUARTERS).forEach(k=>{
     const alias=k==='q3_2026'?'q3':k==='q4_2026'?'q4':k;
     const raw=sourceQuarters[k]||sourceQuarters[alias];
-    restoredQuarters[k]=normalizeState(raw||blankState());
+    restoredQuarters[k]=existingRegistration
+      ?restoreMatchingQuarter(currentQuarters[k],raw,existingRegistration,restoredRegistration,roster)
+      :restoreFreshQuarter(raw,restoredRegistration);
    });
    const requestedCurrent=incoming.current;
-   const current=QUARTERS[requestedCurrent]?requestedCurrent:
+   const current=existingRegistration&&QUARTERS[activeQuarter]?activeQuarter:QUARTERS[requestedCurrent]?requestedCurrent:
      requestedCurrent==='q3'?'q3_2026':requestedCurrent==='q4'?'q4_2026':currentQuarterKey();
-
-   // Save both data and registration before reloading. Reload initializes the
-   // normal registered-app flow and exposes the existing administrator login.
    const restoredStore={current,quarters:restoredQuarters};
-   localStorage.setItem(QUARTER_KEY,JSON.stringify(restoredStore));
-   localStorage.setItem(KEY,JSON.stringify(restoredQuarters[current]||blankState()));
-   localStorage.setItem(REG_KEY,JSON.stringify(restoredRegistration));
-   alert('Backup and administrator registration loaded. The tracker will now open. Use Administrator Login with the credentials saved in this backup.');
+   writeRestoredTracker(registrationToKeep,restoredStore);
+   alert(existingRegistration?'Backup loaded. Your current names, locations, credentials and assistant records missing from the backup were kept.':'Backup restored. Your registration and records have been imported. Sign in once using your original administrator password.');
    location.reload();
   }catch(e){
    console.error('Restore error:',e);
@@ -735,7 +863,7 @@ function buildDynamicPanels(){
     employees.forEach((emp,j)=>{const row=document.createElement('div');row.className='pto-row';row.innerHTML=`<label>${esc(emp)} PTO hours</label><input id="${id}pto_${j}" type="number" step="any" placeholder="PTO">`;rows.appendChild(row);});
   });
   const personal=document.createElement('section');personal.id='personal';personal.className='panel';personal.innerHTML=`<h2>Personal Hours — ${esc(getRegistration()?.adminName||'Administrator')}</h2><div class="card"><label>Weekly Pay Period</label><select id="personalperiod"></select></div><div class="card"><div class="notice">Personal target: <b>${fmt(readLimitValue(getRegistration()?.personalQuarterHours,585))} hours per quarter</b>. Weekly allowance: <b>${fmt(readLimitValue(getRegistration()?.personalQuarterHours,585)/(QUARTERS[activeQuarter]?.weeks?.length||13))} hours</b>. Enter hours separately for each location. PTO hours are still available below.</div><div class="grid">${regLocs().map((loc,i)=>`<div><label id="personalLocationLabel${i}" for="personalLocationHours${i}">${esc(loc.name||('Location '+(i+1)))} Personal Hours</label><input id="personalLocationHours${i}" type="number" min="0" step="any" placeholder="Enter ${esc(loc.name||('Location '+(i+1)))} hours"></div>`).join('')}</div><h3>PTO Hours</h3><input id="personalpto" type="number" step="any" placeholder="Enter PTO hours"><button class="primary full" onclick="addPersonal()">Submit Personal Hours + PTO</button></div><div id="personalStats"></div><div id="personalLog"></div>`;main.appendChild(personal);
-  const assistants=document.createElement('section');assistants.id='assistants';assistants.className='panel';assistants.innerHTML=`<h2>Assistant Hours</h2><div class="card"><label>Weekly Pay Period</label><select id="assistantperiod"></select><div class="notice">Assistant target: <b>45 hours per week, 585 hours per quarter (each)</b>. Worked hours plus PTO count toward the target. These entries do not affect any other tab or bonus calculation.</div>${assistantNames().map((name,i)=>`<h3 id="assistantNameHeading${i}">${esc(name)}</h3><div class="grid"><div><label>Hours</label><input id="assistantHours${i}" type="number" min="0" step="any" placeholder="Hours"></div><div><label>PTO Hours</label><input id="assistantPto${i}" type="number" min="0" step="any" placeholder="PTO"></div></div>`).join('')}<button class="primary full" onclick="addAssistantHours()">Submit Assistant Hours + PTO</button></div><div id="assistantStats"></div><div id="assistantLog"></div>`;main.appendChild(assistants);
+  const assistants=document.createElement('section');assistants.id='assistants';assistants.className='panel';assistants.innerHTML=`<h2>Assistant Hours</h2><div class="card"><label>Weekly Pay Period</label><select id="assistantperiod"></select><div class="notice">Assistant target: <b>45 hours per week, 585 hours per quarter (each)</b>. Worked hours plus PTO count toward the target. These entries do not affect any other tab or bonus calculation.</div><div id="assistantInputRows"></div><button id="submitAssistantHours" class="primary full" onclick="addAssistantHours()">Submit Assistant Hours + PTO</button></div><div id="assistantStats"></div><div id="assistantLog"></div>`;main.appendChild(assistants);
   const admin=document.createElement('section');
 admin.id='admin';
 admin.className='panel';
@@ -745,21 +873,14 @@ admin.innerHTML=`<h2>Administrator</h2>
   <h3>Edit Administrator</h3>
   <label>Administrator Name</label>
   <input id="editAdminName" type="text" autocomplete="off" placeholder="Administrator name">
+  <h4>Change password (optional)</h4>
+  <small>Fill these three boxes only when changing your administrator password. Other changes use the password pop-up.</small>
   <label>Current Password</label>
   <input id="editAdminCurrentPassword" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter current password">
   <label>New Password</label>
   <input id="editAdminNewPassword" type="password" inputmode="numeric" maxlength="20" autocomplete="new-password" placeholder="Leave blank to keep current password">
   <label>Confirm New Password</label>
   <input id="editAdminNewPassword2" type="password" inputmode="numeric" maxlength="20" autocomplete="new-password" placeholder="Confirm new password">
-</div>
-<div class="card">
-  <h3>Edit Assistant Names</h3>
-  <small>These names are for the Assistants tab only. Changing a name keeps all hours and PTO already saved for that assistant.</small>
-  <label for="editAssistantName0">Assistant 1 Name</label>
-  <input id="editAssistantName0" type="text" autocomplete="off" value="${esc(assistantNames()[0])}" placeholder="Enter assistant name">
-  <label for="editAssistantName1">Assistant 2 Name</label>
-  <input id="editAssistantName1" type="text" autocomplete="off" value="${esc(assistantNames()[1])}" placeholder="Enter assistant name">
-  <button type="button" class="primary full" onclick="saveAssistantNames()">Save Assistant Names</button>
 </div>
 <div class="card">
   <h3>Edit Locations & PTO Assistants</h3>
@@ -772,6 +893,16 @@ admin.innerHTML=`<h2>Administrator</h2>
     <div id="adminLocationList"></div>
   </div>
 </div>
+<div class="card">
+  <h3>Location PTO Assistants</h3>
+  <div id="editLocationAssistantNames"></div>
+  <h4 style="margin-top:18px">Add Assistant to Existing Location</h4>
+  <label for="addPtoAssistantLocation">Location</label>
+  <select id="addPtoAssistantLocation"></select>
+  <label for="addPtoAssistantName">Assistant name</label>
+  <input id="addPtoAssistantName" type="text" autocomplete="off" placeholder="Enter assistant name">
+  <button type="button" class="primary full" onclick="addAssistantToLocation()">Add Assistant</button>
+</div>
 <div class="card" style="margin-top:14px">
   <h3>Share a Guest Link</h3>
   <div class="notice">Create a separate link you can send to someone. It always removes demo mode and opens the Guest Login screen, where they can view the tracker without editing.</div>
@@ -780,9 +911,9 @@ admin.innerHTML=`<h2>Administrator</h2>
   <button type="button" class="secondary full" onclick="copyGuestShareLink()">Copy Guest Link</button>
   <button type="button" class="full" onclick="openGuestShareLink()">Preview Guest Link</button>
 </div>
-<button type="button" id="saveAdminProfileBtn" class="primary full" onclick="try{saveAdminProfile();}catch(err){console.error(err);alert('Could not save administrator changes: '+(err&&err.message?err.message:err));}return false;">Save Administrator Changes</button>`;
+<button type="button" id="saveAdminProfileBtn" class="primary full" onclick="saveAdminProfile(); return false;">Save Administrator Changes</button>`;
 main.appendChild(admin);
-  const log=document.createElement('section');log.id='log';log.className='panel';log.innerHTML=`<h2>Complete Log — By Location</h2><div class="card"><h3>Backup & Restore</h3><div class="notice">Backup saves all configured 2026 and 2027 quarter data. Restore replaces the tracker data with the selected backup.</div><button class="primary full" onclick="backupData()">Backup Data</button><button class="full" onclick="restoreData()">Restore Data</button></div><div id="allLog"></div>`;main.appendChild(log);
+  const log=document.createElement('section');log.id='log';log.className='panel';log.innerHTML=`<h2>Complete Log — By Location</h2><div class="card"><h3>Backup & Restore</h3><div class="notice">Backup saves all configured 2026 and 2027 quarter data. Restore updates matching records while keeping your current names, locations and records missing from the backup.</div><button class="primary full" onclick="backupData()">Backup Data</button><button class="full" onclick="restoreData()">Restore Data</button></div><div id="allLog"></div>`;main.appendChild(log);
 }
 function changeAdminPassword(){
   const r=getRegistration();
@@ -803,7 +934,8 @@ function changeAdminPassword(){
 }
 var adminDeletedLocationIds=new Set();
 
-function saveAdminProfile(){
+async function saveAdminProfile(){
+  if(guestReadOnlyMode)return;
   try{
     const r=getRegistration();
     if(!r)return alert('No administrator is registered.');
@@ -812,8 +944,9 @@ function saveAdminProfile(){
     const newPassword=(document.getElementById('editAdminNewPassword')?.value||'');
     const confirm=(document.getElementById('editAdminNewPassword2')?.value||'');
     if(!name)return alert('Enter the administrator name.');
-    if(String(current)!==String(r.adminPassword))return alert('Current password is incorrect.');
-    if(newPassword||confirm){
+    const changingPassword=!!(newPassword||confirm);
+    if(changingPassword){
+      if(String(current)!==String(r.adminPassword))return alert('Enter the correct current password to change your password.');
       if(newPassword!==confirm)return alert('The new passwords do not match.');
       if(newPassword.length<4)return alert('New password must be at least 4 characters.');
     }
@@ -854,6 +987,10 @@ function saveAdminProfile(){
     const finalLocations=[...existing,...newLocations];
     if(!finalLocations.length)return alert('At least one location is required.');
 
+    // Use the existing password dialog for ordinary administrator changes.
+    if(!changingPassword&&!(await auth()))return alert('Incorrect password. Administrator changes were not saved.');
+    if(JSON.stringify(getRegistration())!==JSON.stringify(r))return alert('Administrator settings changed. Please try again.');
+
     const oldState=JSON.parse(JSON.stringify(state||blankState()));
     const oldLocData=oldState.locations||{};
     const oldPto=oldState.pto||{};
@@ -883,7 +1020,9 @@ function saveAdminProfile(){
 
     r.adminName=name;
     if(newPassword)r.adminPassword=newPassword;
+    r.assistantNames=assistantNames();
     r.locations=finalLocations;
+    r.assistantNames=assistantNames(r);
     localStorage.setItem(REG_KEY,JSON.stringify(r));
 
     ensureDynamicState();
@@ -937,12 +1076,96 @@ function renderAdminEditor(){
   host.appendChild(hint);
 }
 
+function renderLocationAssistantNames(){
+  const host=document.getElementById('editLocationAssistantNames');
+  if(!host)return;
+  host.replaceChildren();
+  regLocs().forEach((loc,i)=>{
+    const section=document.createElement('div');
+    section.className='card';
+    const heading=document.createElement('h3');
+    heading.textContent=loc.name||('Location '+(i+1));
+    section.appendChild(heading);
+    const roster=Array.isArray(loc.ptoEmployees)?loc.ptoEmployees:[];
+    if(!roster.length){
+      const empty=document.createElement('small');
+      empty.textContent='No assistants assigned to this location.';
+      section.appendChild(empty);
+    }
+    roster.forEach((name,j)=>{
+      const label=document.createElement('label');
+      const input=document.createElement('input');
+      input.type='text';
+      input.id='editLocationAssistant_'+i+'_'+j;
+      input.value=name;
+      input.autocomplete='off';
+      label.htmlFor=input.id;
+      label.textContent='Assistant '+(j+1)+' name';
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='secondary full';
+      button.textContent='Save Name';
+      button.onclick=()=>renameLocationAssistant(i,j,input.value);
+      if(guestReadOnlyMode){input.disabled=true;button.disabled=true;}
+      section.append(label,input,button);
+    });
+    host.appendChild(section);
+  });
+}
+async function renameLocationAssistant(index,slot,value){
+  if(guestReadOnlyMode)return;
+  const name=String(value||'').trim();
+  const original=getRegistration();
+  const location=original?.locations?.[index];
+  const oldName=location?.ptoEmployees?.[slot];
+  if(typeof oldName!=='string')return alert('Assistant not found.');
+  if(!name)return alert('Enter an assistant name.');
+  if(name===oldName)return;
+  const duplicate=(reg,loc)=>[reg.adminName,...loc.ptoEmployees.filter((_,i)=>i!==slot)].some(n=>String(n).trim().toLowerCase()===name.toLowerCase());
+  if(duplicate(original,location))return alert('That name is already assigned to this location.');
+  if(!(await auth()))return alert('Incorrect administrator password. Assistant name was not changed.');
+  const registration=getRegistration();
+  const loc=registration?.locations?.[index];
+  if(!loc||loc.id!==location.id||loc.ptoEmployees?.[slot]!==oldName)return alert('Assistant information changed. Please try again.');
+  if(duplicate(registration,loc))return alert('That name is already assigned to this location.');
+  // A matching, unambiguous name in the independent Assistants tab follows
+  // the rename, while all previously saved hours retain their original slots.
+  const matches=registration.locations.flatMap(l=>l.ptoEmployees||[]).filter(n=>n===oldName).length;
+  registration.assistantNames=assistantNames().map(n=>matches===1&&n===oldName?name:n);
+  loc.ptoEmployees[slot]=name;
+  registration.assistantNames=assistantNames(registration);
+  try{localStorage.setItem(REG_KEY,JSON.stringify(registration));}
+  catch(error){return alert('Could not save the assistant name.');}
+  const input=document.getElementById('loc_'+(index+1)+'pto_'+(slot+1));
+  const label=input?.parentElement?.querySelector('label');
+  if(label)label.textContent=name+' PTO hours';
+  registration.assistantNames.forEach((assistant,i)=>{
+    const heading=document.getElementById('assistantNameHeading'+i);
+    if(heading)heading.textContent=assistant;
+  });
+  renderAdminLocationList();
+  renderDynamic();
+  alert('Assistant name saved for '+loc.name+'. All existing hours and PTO were kept.');
+}
 function renderAdminLocationList(){
+  renderLocationAssistantNames();
   const host=document.getElementById('adminLocationList');
   const r=getRegistration();
   if(!host||!r)return;
   host.replaceChildren();
   const locations=Array.isArray(r.locations)?r.locations:[];
+  const selector=document.getElementById('addPtoAssistantLocation');
+  if(selector){
+    const previous=selector.value;
+    selector.replaceChildren();
+    locations.forEach((loc,i)=>{
+      const option=document.createElement('option');
+      option.value=String(i);
+      option.textContent=loc.name||('Location '+(i+1));
+      selector.appendChild(option);
+    });
+    if(locations[Number(previous)]&&previous!=='')selector.value=previous;
+  }
   if(!locations.length){
     host.innerHTML='<div class="notice">No locations added.</div>';
     return;
@@ -972,11 +1195,87 @@ function renderAdminLocationList(){
     del.className='danger';
     del.textContent='Delete';
     del.onclick=()=>deleteLocationFromList(loc.id);
-    row.append(name,rename,del);
+    const assistants=document.createElement('small');
+    assistants.style.gridColumn='1 / -1';
+    assistants.textContent='PTO assistants: '+((loc.ptoEmployees||[]).join(', ')||'None');
+    row.append(name,rename,del,assistants);
     host.appendChild(row);
   });
 }
 
+// Expand the selected location's PTO slots using its OLD roster length first.
+function preparePtoSlotsForNewAssistant(quarter,index,oldCount){
+  const k=locKey(index),alias=index===0?'w17':index===1?'w39':null;
+  const pto={...(quarter.pto||{})};
+  const source=Array.isArray(pto[k])?pto[k]:(alias&&Array.isArray(pto[alias])?pto[alias]:[]);
+  let slots=source.map(slot=>Array.isArray(slot)?slot.slice():[]);
+  // Old backups may have assistant-only PTO, with no administrator slot.
+  if(slots.length===oldCount)slots.unshift([]);
+  while(slots.length<oldCount+1)slots.push([]);
+  if(slots.length>oldCount+1){
+    if(slots.slice(oldCount+1).some(slot=>slot.length))throw new Error('Unassigned PTO records exist. Back up your data before changing this location.');
+    slots=slots.slice(0,oldCount+1);
+  }
+  slots.push([]);
+  pto[k]=slots;
+  if(alias)pto[alias]=slots;
+  return {...quarter,pto};
+}
+async function addAssistantToLocation(){
+  if(guestReadOnlyMode)return;
+  const locationField=document.getElementById('addPtoAssistantLocation');
+  const nameField=document.getElementById('addPtoAssistantName');
+  const index=Number(locationField?.value);
+  const name=String(nameField?.value||'').trim();
+  const original=getRegistration()?.locations?.[index];
+  if(!original||locationField.value==='')return alert('Select a location.');
+  if(!name)return alert('Enter an assistant name.');
+  const duplicate=(r,loc)=>[r.adminName,...(loc.ptoEmployees||[])].some(n=>String(n).trim().toLowerCase()===name.toLowerCase());
+  if(duplicate(getRegistration(),original))return alert('That name is already assigned to this location.');
+  if(!(await auth()))return alert('Incorrect administrator password. No assistant was added.');
+  const registration=getRegistration();
+  const loc=registration?.locations?.[index];
+  if(!loc||loc.id!==original.id||loc.name!==original.name)return alert('Location changed. Please try again.');
+  if(duplicate(registration,loc))return alert('That name is already assigned to this location.');
+  const oldCount=(loc.ptoEmployees||[]).length;
+  // Preserve existing tracking slots and append the new location assistant.
+  registration.assistantNames=assistantNames();
+  loc.ptoEmployees=[...(loc.ptoEmployees||[]),name];
+  registration.assistantNames=assistantNames(registration);
+  let nextStore;
+  try{
+    const quarters={...quarterStore.quarters,[activeQuarter]:state};
+    const prepared=Object.fromEntries(Object.entries(quarters).map(([key,quarter])=>[key,preparePtoSlotsForNewAssistant(quarter||blankState(),index,oldCount)]));
+    nextStore={...quarterStore,current:activeQuarter,quarters:prepared};
+    // Save the new slot layout for EVERY quarter together with the new roster.
+    const writes=[[QUARTER_KEY,JSON.stringify(nextStore)],[KEY,JSON.stringify(prepared[activeQuarter])],[REG_KEY,JSON.stringify(registration)]];
+    const previous=writes.map(([key])=>[key,localStorage.getItem(key)]);
+    const completed=[];
+    try{
+      for(const [key,value] of writes){localStorage.setItem(key,value);completed.push(key);}
+    }catch(error){
+      for(const [key,value] of previous)if(completed.includes(key)){
+        try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);}catch(rollbackError){console.error(rollbackError);}
+      }
+      throw error;
+    }
+  }catch(error){return alert('Could not add the assistant: '+error.message);}
+  quarterStore=nextStore;
+  state=nextStore.quarters[activeQuarter];
+  // Append a new input without clearing any unsaved entries or changing the selected quarter.
+  const id='loc_'+(index+1);
+  const rows=document.getElementById(id+'ptoRows');
+  if(rows){
+    const row=document.createElement('div');
+    row.className='pto-row';
+    row.innerHTML=`<label for="${id}pto_${oldCount+1}">${esc(name)} PTO hours</label><input id="${id}pto_${oldCount+1}" type="number" step="any" placeholder="PTO">`;
+    rows.appendChild(row);
+  }
+  nameField.value='';
+  renderAdminLocationList();
+  renderDynamic();
+  alert(name+' was added to '+loc.name+'. All existing PTO and hours records were kept.');
+}
 async function renameLocationFromList(index,value){
   if(guestReadOnlyMode)return;
   const name=String(value||'').trim();
@@ -1058,6 +1357,7 @@ async function deleteLocationFromList(locationId){
   state.w39=state.locations.location_2||[];
   state.pto.w17=state.pto.location_1||[];
   state.pto.w39=state.pto.location_2||[];
+  r.assistantNames=assistantNames();
   r.locations=remaining;
   localStorage.setItem(REG_KEY,JSON.stringify(r));
   ensureDynamicState();
@@ -1181,34 +1481,74 @@ function locationPeriodStatus(k,period,loc){const c=dynamicCalc(k,period);const 
 function locationQuarterAllowanceThrough(k,loc){const q=QUARTERS[activeQuarter]||{};const periods=q.weeks||[];const entries=state.locations[k]||[];const pto=state.pto[k]||[];const usedPeriods=[...entries,...pto.flatMap(a=>a||[])].map(e=>e.period);const latestIndex=usedPeriods.reduce((m,p)=>Math.max(m,periods.indexOf(p)),-1);if(latestIndex<0)return 0;const weekly=readLimitValue(loc.weeklyLimit,75);return Math.min(readLimitValue(loc.quarterlyLimit,975),(latestIndex+1)*weekly);}
 function locationQuarterStatus(k,loc,counted){const allowed=locationQuarterAllowanceThrough(k,loc);if(allowed===0)return statusTag('No hours entered yet',false);return counted>allowed?statusTag('OVER by '+fmt(counted-allowed),true):statusTag('UNDER by '+fmt(allowed-counted),false);}
 function personalPeriodStatus(period){const hours=total((state.personal||[]).filter(e=>e.period===period))+total((state.personalPTO||[]).filter(e=>e.period===period)),limit=personalPeriodAllowance(period),delta=limit-hours;return delta>0?statusTag(`UNDER by ${fmt(delta)} hrs`,true):statusTag(hours>limit?`OVER by ${fmt(hours-limit)} hrs`:'MET',false);}
-function assistantNames(){
-  const registration=getRegistration();
-  const names=[...new Set(regLocs().flatMap(l=>l.ptoEmployees||[]).map(n=>String(n).trim()).filter(Boolean))];
+function assistantNames(registration=getRegistration()){
+  const key=name=>String(name||'').trim().toLowerCase();
+  const roster=[];
+  (registration?.locations||[]).flatMap(l=>l.ptoEmployees||[]).forEach(value=>{
+    const name=String(value||'').trim();
+    if(name&&!roster.some(n=>key(n)===key(name)))roster.push(name);
+  });
+  // Existing saved slot numbers remain stable across all quarters.
+  // Recover labels from historical records if a legacy backup has no roster.
+  const used=new Map();
+  const quarters={...quarterStore.quarters,[activeQuarter]:state};
+  Object.values(quarters).forEach(q=>(q?.assistantEntries||[]).forEach(e=>{
+    if(Number.isInteger(e.slot)&&e.slot>=0){
+      if(!used.has(e.slot)||e.name)used.set(e.slot,String(e.name||'').trim());
+    }
+  }));
   const saved=Array.isArray(registration?.assistantNames)?registration.assistantNames:[];
-  return [0,1].map(i=>String(saved[i]||'').trim()||names[i]||'Assistant '+(i+1));
+  const names=saved.length?saved.map((n,i)=>String(n||'').trim()||used.get(i)||'Assistant '+(i+1)):roster.slice(0,2);
+  for(const [slot,recordedName] of used){
+    while(names.length<=slot)names.push('Assistant '+(names.length+1));
+    if(!saved.length&&recordedName)names[slot]=recordedName;
+  }
+  const unusedPlaceholder=i=>!used.has(i)&&names[i]==='Assistant '+(i+1)&&!roster.some(n=>key(n)===key(names[i]));
+  // Replace empty legacy placeholders rather than showing unnecessary assistants.
+  for(let i=0;i<names.length;i++){
+    if(!unusedPlaceholder(i))continue;
+    const replacement=roster.find(n=>!names.some(existing=>key(existing)===key(n)));
+    if(replacement)names[i]=replacement;
+  }
+  while(names.length&&unusedPlaceholder(names.length-1))names.pop();
+  roster.forEach(name=>{if(!names.some(n=>key(n)===key(name)))names.push(name);});
+  return names;
 }
-async function saveAssistantNames(){
+function renderAssistantInputs(names){
+  const host=document.getElementById('assistantInputRows');
+  if(!host)return;
+  const signature=JSON.stringify(names);
+  if(host.dataset.names!==signature){
+    const previous=names.map((_,i)=>({hours:document.getElementById('assistantHours'+i)?.value||'',pto:document.getElementById('assistantPto'+i)?.value||''}));
+    host.innerHTML=names.length?names.map((name,i)=>`<h3 id="assistantNameHeading${i}">${esc(name)}</h3><div class="grid"><div><label for="assistantHours${i}">Hours</label><input id="assistantHours${i}" type="number" min="0" step="any" placeholder="Hours"></div><div><label for="assistantPto${i}">PTO Hours</label><input id="assistantPto${i}" type="number" min="0" step="any" placeholder="PTO"></div></div>`).join(''):'<div class="notice">Add an assistant to a location in Admin to begin tracking.</div>';
+    names.forEach((_,i)=>{
+      const h=document.getElementById('assistantHours'+i),p=document.getElementById('assistantPto'+i);
+      h.value=previous[i].hours;p.value=previous[i].pto;
+      h.disabled=guestReadOnlyMode;p.disabled=guestReadOnlyMode;
+    });
+    host.dataset.names=signature;
+  }
+  const submit=document.getElementById('submitAssistantHours');
+  if(submit)submit.disabled=guestReadOnlyMode||!names.length;
+}
+function assistantEntries(){return state.assistantEntries||(state.assistantEntries=[]);}
+async function addAssistantHours(){
   if(guestReadOnlyMode)return;
-  const names=[0,1].map(i=>(document.getElementById('editAssistantName'+i)?.value||'').trim());
-  if(names.some(n=>!n))return alert('Enter a name for both assistants.');
-  if(!(await auth()))return alert('Incorrect password. Assistant names were not changed.');
+  const period=document.getElementById('assistantperiod').value;
+  const names=assistantNames();
+  const values=names.map((name,i)=>({name,slot:i,period,hours:Number(document.getElementById('assistantHours'+i)?.value),pto:Number(document.getElementById('assistantPto'+i)?.value)}));
+  if(!QUARTERS[activeQuarter].weeks.includes(period))return alert('Select a valid weekly pay period.');
+  if(values.some(e=>!Number.isFinite(e.hours)||!Number.isFinite(e.pto)||e.hours<0||e.pto<0))return alert('Enter valid nonnegative hours.');
+  if(!values.some(e=>e.hours||e.pto))return alert('Enter hours or PTO.');
+  if(!(await auth()))return alert('Incorrect password.');
   const registration=getRegistration();
   if(!registration)return alert('No administrator is registered.');
   registration.assistantNames=names;
-  try{
-    localStorage.setItem(REG_KEY,JSON.stringify(registration));
-  }catch(error){return alert('Could not save assistant names.');}
-  names.forEach((name,i)=>{
-    const heading=document.getElementById('assistantNameHeading'+i);
-    if(heading)heading.textContent=name;
-    const field=document.getElementById('editAssistantName'+i);
-    if(field)field.value=name;
-  });
-  renderAssistantHours();
-  alert('Assistant names saved. All previous hours and PTO are unchanged.');
+  try{localStorage.setItem(REG_KEY,JSON.stringify(registration));}catch(error){return alert('Could not save the assistant roster. No hours were added.');}
+  assistantEntries().push(...values.filter(e=>e.hours||e.pto));
+  names.forEach((_,i)=>{document.getElementById('assistantHours'+i).value='';document.getElementById('assistantPto'+i).value='';});
+  saveDynamic();
 }
-function assistantEntries(){return state.assistantEntries||(state.assistantEntries=[]);}
-async function addAssistantHours(){if(guestReadOnlyMode)return;const period=document.getElementById('assistantperiod').value;const values=assistantNames().map((name,i)=>({name,slot:i,period,hours:Number(document.getElementById('assistantHours'+i).value),pto:Number(document.getElementById('assistantPto'+i).value)}));if(values.some(e=>!Number.isFinite(e.hours)||!Number.isFinite(e.pto)||e.hours<0||e.pto<0))return alert('Enter valid nonnegative hours.');if(!values.some(e=>e.hours||e.pto))return alert('Enter hours or PTO.');if(!(await auth()))return alert('Incorrect password.');assistantEntries().push(...values.filter(e=>e.hours||e.pto));for(let i=0;i<2;i++){document.getElementById('assistantHours'+i).value='';document.getElementById('assistantPto'+i).value='';}saveDynamic();}
 async function clearAssistantWeek(index,slot){if(guestReadOnlyMode)return;const period=QUARTERS[activeQuarter].weeks[index];if(!(await auth()))return alert('Incorrect password.');state.assistantEntries=assistantEntries().filter(e=>e.period!==period||e.slot!==slot);saveDynamic();}
 const ASSISTANT_WEEKLY_TARGET=45, ASSISTANT_QUARTER_TARGET=585;
 function assistantCount(entries){
@@ -1236,7 +1576,9 @@ function renderAssistantHours(){
   const stats=document.getElementById('assistantStats'),log=document.getElementById('assistantLog');
   if(!stats||!log)return;
   const entries=assistantEntries(),periods=QUARTERS[activeQuarter].weeks;
-  const groups=assistantNames().map((name,i)=>({name,i,entries:entries.filter(e=>e.slot===i)}));
+  const names=assistantNames();
+  renderAssistantInputs(names);
+  const groups=names.map((name,i)=>({name,i,entries:entries.filter(e=>e.slot===i)}));
   stats.innerHTML=groups.map(({name,entries:a})=>{
     const {hours,pto,counted}=assistantCount(a);
     const progress=assistantQuarterProgress(periods,a);
@@ -1372,7 +1714,7 @@ async function clearDynamicPayPeriod(location,period){
 @media(max-width:600px){.guest-demo .stats{grid-template-columns:1fr}.guest-demo .demo-tabs span{flex:1;text-align:center}}
 </style>
 <div id="adminLoginScreen" class="guest-screen"><div class="guest-box"><h2>Administrator Login</h2><p class="sub">Sign in with the administrator name and password created during registration.</p><label>Administrator Name</label><input id="adminLoginUser" autocomplete="username" placeholder="Enter administrator name"><label style="margin-top:12px">Password</label><input id="adminLoginPass" type="password" autocomplete="current-password" placeholder="Enter administrator password"><p id="adminLoginError" style="color:#b42318;font-size:13px;display:none">Administrator name or password is incorrect, or registration has not been completed on this device.</p><button class="primary full" onclick="adminSignIn()">Log In</button><button class="full" onclick="closeAdminLogin()">Close Login</button></div></div>
-<div id="guestLoginScreen" class="guest-screen"><div class="guest-box"><h2>Guest Login</h2><p class="sub">Sign in to view the complete tracker. Guest access is read-only. Preview note: GitHub Pages alone does not sync localStorage between devices; shared cloud data is not connected in this HTML preview.</p><label>Username</label><input id="guestUser" autocomplete="username" placeholder="Enter username"><label style="margin-top:12px">Password</label><input id="guestPass" type="password" autocomplete="current-password" placeholder="Enter password"><p id="guestError" style="color:#b42318;font-size:13px;display:none">Username or password is incorrect.</p><button class="primary full" onclick="guestSignIn()">Log In</button><button class="full" onclick="closeGuestLogin()">Back to Registration</button></div></div>
+<div id="guestLoginScreen" class="guest-screen"><div class="guest-box"><h2>Guest Login</h2><label>Username</label><input id="guestUser" autocomplete="off" value="guest" placeholder="Enter username"><label style="margin-top:12px">Password</label><input id="guestPass" type="password" autocomplete="off" value="1234" placeholder="Enter password"><p id="guestError" style="color:#b42318;font-size:13px;display:none">Username or password is incorrect.</p><button class="primary full" onclick="guestSignIn()">Log In</button><button class="full" onclick="closeGuestLogin()">Back to Registration</button></div></div>
 <div id="guestLiveBanner" style="display:none;max-width:940px;margin:12px auto 0;padding:12px 16px;background:#fff7e6;border:1px solid #f0d58a;border-radius:9px;color:#5b4600;font-size:13px;">
 <strong>Guest read-only view</strong> — You are viewing the same tracker interface and this browser’s saved tracker data. Editing, clearing, registration changes, and backup/restore are disabled.
 <button type="button" class="full" style="margin-top:8px" onclick="exitGuestLiveView()">Exit Guest View</button>
@@ -1381,8 +1723,8 @@ async function clearDynamicPayPeriod(location,period){
 function openAdminLogin(){document.getElementById('adminLoginScreen').style.display='block';document.getElementById('adminLoginError').style.display='none';document.getElementById('adminLoginUser').value='';document.getElementById('adminLoginPass').value='';}
 function closeAdminLogin(){document.getElementById('adminLoginScreen').style.display='none';}
 function adminSignIn(){const r=getRegistration();const u=document.getElementById('adminLoginUser').value.trim();const p=document.getElementById('adminLoginPass').value;if(r&&u===String(r.adminName||'').trim()&&p===String(r.adminPassword||'')){localStorage.setItem('QuarterHoursTracker_admin_session_v21','active');document.getElementById('adminLoginScreen').style.display='none';document.getElementById('registerScreen').style.display='none';document.body.style.overflow='';initializeDynamicTracker();}else{document.getElementById('adminLoginError').style.display='block';}}
-function openGuestLogin(){document.getElementById('guestLoginScreen').style.display='block';document.getElementById('guestError').style.display='none';document.getElementById('guestUser').value='';document.getElementById('guestPass').value='';}
-function closeGuestLogin(){document.getElementById('guestLoginScreen').style.display='none';}
+function openGuestLogin(){document.getElementById('guestLoginScreen').style.display='block';const error=document.getElementById('guestError');error.style.display='none';error.textContent='Username or password is incorrect.';document.getElementById('guestUser').value='guest';document.getElementById('guestPass').value='1234';}
+function closeGuestLogin(){document.getElementById('guestLoginScreen').style.display='none';showRegistration();}
 let guestReadOnlyMode=false;
 function applyGuestReadOnly(){
  guestReadOnlyMode=true;
@@ -1444,7 +1786,7 @@ function openGuestShareLink(){window.open(getGuestShareUrl(),'_blank');}
  const guestLogin=document.getElementById('guestLoginScreen');
  if(params.get('guest')==='1'){
    registration.style.display='none';
-   guestLogin.style.display='block';
+   openGuestLogin();
    document.body.style.overflow='hidden';
    return;
  }
@@ -1464,6 +1806,8 @@ function openGuestShareLink(){window.open(getGuestShareUrl(),'_blank');}
    initializeDynamicTracker();
  }else{
    adminLogin.style.display='block';
+   const adminName=document.getElementById('adminLoginUser');
+   if(adminName)adminName.value=getRegistration()?.adminName||'';
    document.body.style.overflow='hidden';
  }
 })();
